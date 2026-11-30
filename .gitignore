@@ -1,0 +1,25 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Local upstream clones (TOXTRUST, TOXTRUST_api, TOXTRUST_web)
+upstream/
+
+# Internal-only material: not for the public repository.
+# docs/ holds internal drafts (defect report incl. unfixed security findings, integration proposal, internal notes);
+# repro_upstream_bugs.py reproduces an unfixed upstream vulnerability; render_docs.py only builds those PDFs.
+docs/
+scripts/repro_upstream_bugs.py
+scripts/render_docs.py
+
+# Never commit secrets or local config
+.env
+.env.*
+*.pem
+*.key
+*.bundle

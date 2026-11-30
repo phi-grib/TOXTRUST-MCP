@@ -1,0 +1,33 @@
+[project]
+name = "toxtrust-mcp"
+version = "0.1.0"
+description = "MCP server exposing phi-grib/TOXTRUST Dempster-Shafer evidence combination"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-only" }  # wraps and imports GPL-3.0 TOXTRUST
+authors = [{ name = "PharmacoInformatics Lab (PhI), Universitat Pompeu Fabra" }]
+dependencies = [
+    "mcp>=2.0,<3",
+    "pydantic>=2",
+    # upstream TOXTRUST pinned by commit (not published on PyPI)
+    "toxtrust @ git+https://github.com/phi-grib/TOXTRUST.git@185b6e886abb91d8011d5fe7553c8694608fe2fe",
+]
+
+[project.urls]
+Repository = "https://github.com/phi-grib/TOXTRUST-MCP"
+Upstream = "https://github.com/phi-grib/TOXTRUST"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+toxtrust-mcp = "toxtrust_mcp.server:main"
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
